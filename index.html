@@ -29,11 +29,13 @@
 <section class="join section" id="participe"><div><div class="eyebrow">ESSA FREQUÊNCIA TAMBÉM É SUA</div><h2>Tem uma história.<br>Tem um som. <em>Chega junto.</em></h2><p>DJs, VJs e apaixonados por música: este é o nosso ponto de encontro.</p></div><div class="join-box"><span>FAÇA PARTE</span><h3>Vamos construir<br>essa programação.</h3><p><a class="text-link" href="#comentarios">Envie um comentário ou sugira uma música.</a></p><a class="soon" href="cadastro.html">Cadastro de DJs</a></div></section><section class="section" id="comentarios" aria-labelledby="titulo-comentarios">
   <h2 id="titulo-comentarios">Comentários e sugestões</h2>
   <p>Conte o que achou da rádio ou sugira músicas, programas e convidados.</p>
-  <form id="form-comentarios" style="display:grid;gap:14px;max-width:560px" method="post" action="mailto:djsandragal@discoterj.com.br" enctype="text/plain">
+  <form id="form-comentarios" style="display:grid;gap:14px;max-width:560px" method="post" action="https://formsubmit.co/djsandragal@discoterj.com.br">
+    <input type="hidden" name="_subject" value="Comentário ou sugestão — Web Rádio DISCOTERJ">
     <label>Nome (opcional)<input name="nome" autocomplete="name" maxlength="80"></label>
     <label>Sua mensagem<textarea name="mensagem" required maxlength="1000" rows="5"></textarea></label>
-    <button type="submit" class="gold" style="justify-self:start">Abrir meu e-mail</button>
-    <p>Seu aplicativo de e-mail abrirá com a mensagem pronta para você enviar à equipe da rádio. Se quiser que ela apareça no mural, informe no e-mail que autoriza a publicação.</p>
+    <label style="display:flex;align-items:baseline"><input type="checkbox" name="autorizo_publicacao" value="Sim" style="width:auto;flex:none"> Autorizo a publicação no mural após análise da rádio.</label>
+    <button type="submit" class="gold" style="justify-self:start">Enviar mensagem</button>
+    <p>O formulário usa o FormSubmit para encaminhar sua mensagem à equipe da rádio.</p>
   </form>
   <div class="mural-ouvintes" aria-labelledby="titulo-mural">
     <h3 id="titulo-mural">Últimos 10 comentários e sugestões</h3>
@@ -64,17 +66,11 @@
   const feedbackMessage = feedbackForm.elements.mensagem;
   feedbackMessage.addEventListener('input', () => feedbackMessage.setCustomValidity(''));
   feedbackForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const message = feedbackMessage.value.trim();
-    if (!message) {
+    if (!feedbackMessage.value.trim()) {
+      event.preventDefault();
       feedbackMessage.setCustomValidity('Escreva sua mensagem.');
       feedbackMessage.reportValidity();
-      return;
     }
-    const name = feedbackForm.elements.nome.value.trim();
-    const subject = encodeURIComponent('Comentário ou sugestão — Web Rádio DISCOTERJ');
-    const body = encodeURIComponent((name ? 'Nome: ' + name + '\r\n\r\n' : '') + message);
-    window.location.href = 'mailto:djsandragal@discoterj.com.br?subject=' + subject + '&body=' + body;
   });
 </script>
 </main>
